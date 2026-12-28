@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#cfeaff" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Slide down the mountain on a tray, steal hats from tourists and bring them home to your freezing babies." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛄</text></svg>" />
+    <title>Yeti Escape</title>
+  </head>
+  <body data-screen="loading">
+    <canvas id="stage" aria-label="A snowy mountain slope"></canvas>
+
+    <div id="hud">
+      <div id="score"><b id="count">0</b><div id="babies" aria-hidden="true"></div><span id="slope"></span></div>
+      <div id="far" aria-hidden="true"><i></i></div>
+      <div id="right">
+        <button id="mute" class="icon" aria-pressed="false" aria-label="Turn sound off"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" /><path class="waves" d="M15 9a4.2 4.2 0 0 1 0 6M17.5 6.5a8 8 0 0 1 0 11" /><path class="cross" d="M15.5 9.5l5 5m0-5l-5 5" /></svg></button>
+        <button id="pause" class="icon" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8.5 6v12M15.5 6v12" /></svg></button>
+      </div>
+      <p id="hint" role="status"></p>
+      <div id="pops" aria-hidden="true"></div>
+    </div>
+
+    <main id="menu">
+      <h1>Yeti Escape</h1>
+      <p>Your babies are freezing. Slide home with every hat you can steal.</p>
+      <label for="name">Nickname, shown on the leaderboard</label>
+      <div class="go-row"><input id="name" type="text" maxlength="14" autocomplete="nickname" autocapitalize="words" spellcheck="false" enterkeyhint="go" /><button id="start">Slide</button></div>
+      <p id="best"></p>
+      <button class="link ranks">Leaderboard</button>
+    </main>
+
+    <section id="paused" aria-label="Paused">
+      <h2>Paused</h2>
+      <button class="go" id="resume">Keep going</button>
+      <button class="plain" id="leave">Give up</button>
+      <ul>
+        <li>Swipe, or use the arrow keys: sideways to change track, up to jump, down to duck.</li>
+        <li>Slide past tourists to take their hats.</li>
+        <li>Flag ropes knock off every hat that is too high. Duck, or go around.</li>
+        <li>Rocks, logs and cracks cost you hats and let the avalanche catch up.</li>
+        <li>Swipe into tourists on sledges before they take your hats.</li>
+        <li>Tents are bouncy.</li>
+      </ul>
+    </section>
+
+    <section id="paper" aria-label="The avalanche caught you">
+      <header><b lang="ne">हिमाल खबर</b><span id="p-date"></span></header>
+      <h2 id="p-head"></h2>
+      <canvas id="p-photo" width="720" height="480" role="img" aria-label="Photograph of the yeti"></canvas>
+      <dl>
+        <div><dt>Hats home</dt><dd id="p-hats"></dd></div>
+        <div><dt>Slope</dt><dd id="p-slope"></dd></div>
+        <div><dt>Rank</dt><dd id="p-rank"></dd></div>
+      </dl>
+      <button class="go" id="again">Try again</button>
+      <button class="plain ranks">Leaderboard</button>
+    </section>
+    <section id="den" aria-label="Home">
+      <h2 id="h-title"></h2>
+      <p><span id="h-text"></span> <span id="h-best"></span></p>
+      <p id="h-rank" role="status"></p>
+      <button class="go" id="more"></button>
+      <div class="links"><button class="link ranks">Leaderboard</button><button class="link" id="stopping">Stop here</button></div>
+    </section>
+    <dialog id="board" aria-labelledby="b-title">
+      <h2 id="b-title">Leaderboard</h2>
+      <p id="b-note" role="status"></p>
+      <ol id="rows"></ol>
+      <button class="go" id="b-close">Close</button>
+    </dialog>
+    <div id="flash" aria-hidden="true"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

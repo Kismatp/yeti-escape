@@ -1,0 +1,15 @@
+# Cloudflare serves the built game from dist/ and hands /api/scores to the leaderboard.
+name = "yeti-escape"
+main = "server/worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist"
+
+[[durable_objects.bindings]]
+name = "BOARD"
+class_name = "Board"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Board"]
